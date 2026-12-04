@@ -1,0 +1,6 @@
+﻿seed,error_type,original_comment,true_5_class_label,predicted_5_class_label,probability_aggregated_3_class_prediction,direct_3_class_prediction
+42,Adjacent strength: very negative -> negative,so what is the point ?,very negative,negative,negative,neutral
+42,Adjacent strength: negative -> very negative,bears is bad .,negative,very negative,negative,negative
+42,Neutral-related: true neutral -> predicted non-neutral,big deal !,neutral,negative,negative,neutral
+42,Neutral-related: true non-neutral -> predicted neutral,no more .,negative,neutral,neutral,negative
+42,Polarity reversal: negative -> positive,moot point .,negative,positive,positive,neutral

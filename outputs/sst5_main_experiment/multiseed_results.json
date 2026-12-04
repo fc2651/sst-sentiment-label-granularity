@@ -1,0 +1,3550 @@
+{
+  "dataset_audit": {
+    "dataset": "SetFit/sst5",
+    "splits": {
+      "train": {
+        "rows": 8544,
+        "label_counts": {
+          "0": 1092,
+          "1": 2218,
+          "2": 1624,
+          "3": 2322,
+          "4": 1288
+        },
+        "empty_or_nonstring_text": 0,
+        "out_of_range_labels": 0,
+        "label_text_mismatches": 0,
+        "duplicate_texts": 10,
+        "duplicate_rows_beyond_first": 10
+      },
+      "validation": {
+        "rows": 1101,
+        "label_counts": {
+          "0": 139,
+          "1": 289,
+          "2": 229,
+          "3": 279,
+          "4": 165
+        },
+        "empty_or_nonstring_text": 0,
+        "out_of_range_labels": 0,
+        "label_text_mismatches": 0,
+        "duplicate_texts": 1,
+        "duplicate_rows_beyond_first": 1
+      },
+      "test": {
+        "rows": 2210,
+        "label_counts": {
+          "0": 279,
+          "1": 633,
+          "2": 389,
+          "3": 510,
+          "4": 399
+        },
+        "empty_or_nonstring_text": 0,
+        "out_of_range_labels": 0,
+        "label_text_mismatches": 0,
+        "duplicate_texts": 0,
+        "duplicate_rows_beyond_first": 0
+      }
+    },
+    "label_mapping": {
+      "0": [
+        "very negative"
+      ],
+      "1": [
+        "negative"
+      ],
+      "2": [
+        "neutral"
+      ],
+      "3": [
+        "positive"
+      ],
+      "4": [
+        "very positive"
+      ]
+    },
+    "label_mapping_matches_sst5": true,
+    "cross_split_duplicate_texts": [
+      {
+        "text": "hey arnold !",
+        "splits": [
+          "train",
+          "validation"
+        ]
+      },
+      {
+        "text": "no. .",
+        "splits": [
+          "train",
+          "test"
+        ]
+      },
+      {
+        "text": "what 's next ?",
+        "splits": [
+          "train",
+          "test"
+        ]
+      }
+    ]
+  },
+  "experiment": {
+    "dataset": "SetFit/sst5",
+    "model": "bert-base-uncased",
+    "seeds": [
+      42,
+      7,
+      17,
+      123,
+      2024
+    ],
+    "baseline_seed_reused_without_retraining_or_retesting": 42,
+    "additional_seeds_trained_and_tested": [
+      7,
+      17,
+      123,
+      2024
+    ],
+    "device": "cuda",
+    "mixed_precision": "bfloat16",
+    "max_epochs": 3,
+    "batch_size": 16,
+    "max_length": 128,
+    "learning_rate": 2e-05,
+    "selection_metric": "validation macro F1; earliest epoch wins ties",
+    "three_class_mapping": {
+      "very negative": "negative",
+      "negative": "negative",
+      "neutral": "neutral",
+      "positive": "positive",
+      "very positive": "positive"
+    },
+    "per_seed": {
+      "42": {
+        "seed": 42,
+        "reused_existing_seed42_artifact": "outputs\\sst5_main_experiment\\experiment_results.json",
+        "runs": {
+          "five_class": {
+            "task": "five_class",
+            "num_labels": 5,
+            "class_names": [
+              "very negative",
+              "negative",
+              "neutral",
+              "positive",
+              "very positive"
+            ],
+            "best_epoch": 3,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 29.57402460020967,
+                "validation_seconds": 0.7852497000712901,
+                "validation": {
+                  "accuracy": 0.5267938237965486,
+                  "macro_f1": 0.5095019540867101,
+                  "weighted_f1": 0.5177574535610653,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 29.922458400018513,
+                "validation_seconds": 0.7795337000861764,
+                "validation": {
+                  "accuracy": 0.5077202543142597,
+                  "macro_f1": 0.4922040670081291,
+                  "weighted_f1": 0.5007740864885736,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 30.061646800022572,
+                "validation_seconds": 0.8068325000349432,
+                "validation": {
+                  "accuracy": 0.522252497729337,
+                  "macro_f1": 0.5102573905513285,
+                  "weighted_f1": 0.5158445382119278,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 89.55812980025075,
+            "total_validation_seconds": 2.3716159001924098,
+            "peak_cuda_allocated_gib": 2.2525978088378906,
+            "peak_cuda_reserved_gib": 2.478515625
+          },
+          "three_class": {
+            "task": "three_class",
+            "num_labels": 3,
+            "class_names": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "best_epoch": 3,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 30.448450499912724,
+                "validation_seconds": 0.8094713999889791,
+                "validation": {
+                  "accuracy": 0.7465940054495913,
+                  "macro_f1": 0.6459538920619395,
+                  "weighted_f1": 0.7107089928195771,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 30.150779200019315,
+                "validation_seconds": 0.8252665000036359,
+                "validation": {
+                  "accuracy": 0.740236148955495,
+                  "macro_f1": 0.6380281434242681,
+                  "weighted_f1": 0.7068562327778813,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 30.56317520001903,
+                "validation_seconds": 0.8427723001223058,
+                "validation": {
+                  "accuracy": 0.7120799273387829,
+                  "macro_f1": 0.6459545679168667,
+                  "weighted_f1": 0.7022083227355163,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 91.16240489995107,
+            "total_validation_seconds": 2.4775102001149207,
+            "peak_cuda_allocated_gib": 2.257213592529297,
+            "peak_cuda_reserved_gib": 2.48828125
+          }
+        },
+        "training_wall_seconds": 189.3889979000669,
+        "test_inference_seconds": {
+          "five_class": 1.628677099943161,
+          "three_class": 1.6643046999815851
+        },
+        "test": {
+          "five_class": {
+            "accuracy": 0.5307692307692308,
+            "macro_f1": 0.5160634850947139,
+            "weighted_f1": 0.5270981740934141,
+            "classification_report": {
+              "very negative": {
+                "precision": 0.47586206896551725,
+                "recall": 0.4946236559139785,
+                "f1-score": 0.4850615114235501,
+                "support": 279.0
+              },
+              "negative": {
+                "precision": 0.5816326530612245,
+                "recall": 0.5402843601895735,
+                "f1-score": 0.5601965601965602,
+                "support": 633.0
+              },
+              "neutral": {
+                "precision": 0.37962962962962965,
+                "recall": 0.3161953727506427,
+                "f1-score": 0.3450210378681627,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.5083798882681564,
+                "recall": 0.7137254901960784,
+                "f1-score": 0.5938009787928222,
+                "support": 510.0
+              },
+              "very positive": {
+                "precision": 0.7054794520547946,
+                "recall": 0.5162907268170426,
+                "f1-score": 0.5962373371924746,
+                "support": 399.0
+              },
+              "accuracy": 0.5307692307692308,
+              "macro avg": {
+                "precision": 0.5301967383958645,
+                "recall": 0.5162239211734632,
+                "f1-score": 0.5160634850947139,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.5381787135482728,
+                "recall": 0.5307692307692308,
+                "f1-score": 0.5270981740934141,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                138,
+                110,
+                22,
+                9,
+                0
+              ],
+              [
+                124,
+                342,
+                113,
+                52,
+                2
+              ],
+              [
+                26,
+                113,
+                123,
+                123,
+                4
+              ],
+              [
+                1,
+                19,
+                46,
+                364,
+                80
+              ],
+              [
+                1,
+                4,
+                20,
+                168,
+                206
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "very positive",
+                "predicted_class": "positive",
+                "count": 168,
+                "examples": [
+                  "though the violence is far less sadistic than usual , the film is typical miike : fast , furious and full of off-the-cuff imaginative flourishes .",
+                  "the passions aroused by the discord between old and new cultures are set against the strange , stark beauty of the mideast desert , so lovingly and perceptively filmed that you can almost taste the desiccated air .",
+                  "it 's a pleasure to see seinfeld griping about the biz with buddies chris rock , garry shandling and colin quinn ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very negative",
+                "count": 124,
+                "examples": [
+                  "even as lame horror flicks go , this is lame .",
+                  "culkin exudes none of the charm or charisma that might keep a more general audience even vaguely interested in his bratty character .",
+                  "instead of accurately accounting a terrible true story , the film 's more determined to become the next texas chainsaw massacre ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 123,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 113,
+                "examples": [
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "the whole thing plays out with the drowsy heaviness of synchronized swimmer wearing a wool wetsuit .",
+                  "as are its star , its attitude and its obliviousness ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 113,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "this is really just another genre picture .",
+                  "ferrara directs the entire film with the kind of detachment that makes any given frame look like a family 's custom-made christmas card ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "negative",
+                "count": 110,
+                "examples": [
+                  "we never really feel involved with the story , as all of its ideas remain just that : abstract ideas .",
+                  "when a set of pre-shooting guidelines a director came up with for his actors turns out to be cleverer , better written and of considerable more interest than the finished film , that 's a bad sign .",
+                  "any one episode of the sopranos would send this ill-conceived folly to sleep with the fishes ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "very positive",
+                "count": 80,
+                "examples": [
+                  "most new movies have a bright sheen .",
+                  "an enthralling , playful film that constantly frustrates our desire to know the ` truth ' about this man , while deconstructing the very format of the biography in a manner that derrida would doubtless give his blessing to .",
+                  "for the first time in several years , mr. allen has surpassed himself with the magic he 's spun with the hollywood empress of ms. leoni 's ellie ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 52,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 46,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "what might have been a predictably heartwarming tale is suffused with complexity .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very negative",
+                "count": 26,
+                "examples": [
+                  "dissing a bond movie is quite like calling a dog stupid , but when it has the temerity to run over two hours , you feel like winding up with a kick .",
+                  "the marquis de sade could n't have been as dull a person as this film makes him out to be .",
+                  "take away all the cliches and the carbon copy scenes from every drug movie we 've seen and all you have left are john leguizamo 's cool jackets ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "neutral",
+                "count": 22,
+                "examples": [
+                  "abandons all pretense of creating historical context and waltzes off into a hectic soap about the ups and downs of the heavy breathing between the two artists .",
+                  "spousal abuse is a major problem in contemporary society , but the film reduces this domestic tragedy to florid melodrama .",
+                  "this self-infatuated goofball is far from the only thing wrong with the clumsy comedy stealing harvard , but he 's the most obvious one ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "neutral",
+                "count": 20,
+                "examples": [
+                  "biggie and tupac is so single-mindedly daring , it puts far more polished documentaries to shame .",
+                  "this is one for the ages .",
+                  "the film 's greatest asset is how much it 's not just another connect-the-dots , spy-on-the-run picture ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 19,
+                "examples": [
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling .",
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic .",
+                  "when your leading ladies are a couple of screen-eating dominatrixes like goldie hawn and susan sarandon at their raunchy best , even hokum goes down easily ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "positive",
+                "count": 9,
+                "examples": [
+                  "de niro may enjoy the same free ride from critics afforded to clint eastwood in the lazy bloodwork .",
+                  "the backyard battles you staged with your green plastic army men were more exciting and almost certainly made more sense .",
+                  "what will , most likely , turn out to be the most repellent movie of 2002 ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very positive",
+                "count": 4,
+                "examples": [
+                  "an extraordinary swedish film about the soul adventure of marriage -- the kind of intimate and character-driven film that bille august does best .",
+                  "if the ' 70 's were your idea of a good time at the movies , this will make you very happy .",
+                  "it 's haunting ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "negative",
+                "count": 4,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "few films this year have been as resolute in their emotional nakedness .",
+                  "the movie has an avalanche of eye-popping visual effects ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very positive",
+                "count": 2,
+                "examples": [
+                  "i would have preferred a transfer down the hall to mr. holland 's class for the music , or to robin williams 's lecture so i could listen to a teacher with humor , passion , and verve .",
+                  "it 's the kind of movie that ends up festooning u.s. art house screens for no reason other than the fact that it 's in french -lrb- well , mostly -rrb- with english subtitles and is magically ` significant ' because of that ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "very negative",
+                "count": 1,
+                "examples": [
+                  "i do n't think i 've been as entranced and appalled by an asian film since shinya tsukamoto 's iron man ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "very negative",
+                "count": 1,
+                "examples": [
+                  "if this movie were a book , it would be a page-turner , you ca n't wait to see what happens next ."
+                ]
+              }
+            ]
+          },
+          "three_class_direct": {
+            "accuracy": 0.7380090497737557,
+            "macro_f1": 0.663891391314241,
+            "weighted_f1": 0.732403484426856,
+            "classification_report": {
+              "negative": {
+                "precision": 0.8475689881734559,
+                "recall": 0.7072368421052632,
+                "f1-score": 0.7710699342498506,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.3878116343490305,
+                "recall": 0.35989717223650386,
+                "f1-score": 0.37333333333333335,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.7775735294117647,
+                "recall": 0.9306930693069307,
+                "f1-score": 0.8472709063595393,
+                "support": 909.0
+              },
+              "accuracy": 0.7380090497737557,
+              "macro avg": {
+                "precision": 0.6709847173114171,
+                "recall": 0.6659423612162326,
+                "f1-score": 0.663891391314241,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7378533851634655,
+                "recall": 0.7380090497737557,
+                "f1-score": 0.732403484426856,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                645,
+                171,
+                96
+              ],
+              [
+                103,
+                140,
+                146
+              ],
+              [
+                13,
+                50,
+                846
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 171,
+                "examples": [
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "for all its alleged youthful fire , xxx is no less subservient to bond 's tired formula of guns , girls and gadgets while brandishing a new action hero .",
+                  "about as satisfying and predictable as the fare at your local drive through ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 146,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 103,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "this is really just another genre picture .",
+                  "dissing a bond movie is quite like calling a dog stupid , but when it has the temerity to run over two hours , you feel like winding up with a kick ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 96,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "arnold 's jump from little screen to big will leave frowns on more than a few faces .",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough"
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 50,
+                "examples": [
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling .",
+                  "-lrb- wendigo is -rrb- why we go to the cinema : to be fed through the eye , the heart , the mind .",
+                  "stephen earnhart 's homespun documentary mule skinner blues has nothing but love for its posse of trailer park denizens ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 13,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "this is n't a narrative film -- i do n't know if it 's possible to make a narrative film about september 11th , though i 'm sure some will try -- but it 's as close as anyone has dared to come .",
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic ."
+                ]
+              }
+            ]
+          },
+          "three_class_aggregated_from_five_class_probabilities": {
+            "accuracy": 0.7493212669683258,
+            "macro_f1": 0.6601869312819671,
+            "weighted_f1": 0.738759907720028,
+            "classification_report": {
+              "negative": {
+                "precision": 0.8087248322147651,
+                "recall": 0.7927631578947368,
+                "f1-score": 0.8006644518272426,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.3741721854304636,
+                "recall": 0.29048843187660667,
+                "f1-score": 0.32706222865412443,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8086785009861933,
+                "recall": 0.9020902090209021,
+                "f1-score": 0.8528341133645346,
+                "support": 909.0
+              },
+              "accuracy": 0.7493212669683258,
+              "macro avg": {
+                "precision": 0.6638585062104739,
+                "recall": 0.6617805995974152,
+                "f1-score": 0.6601869312819671,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7322166445741022,
+                "recall": 0.7493212669683258,
+                "f1-score": 0.738759907720028,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                723,
+                125,
+                64
+              ],
+              [
+                146,
+                113,
+                130
+              ],
+              [
+                25,
+                64,
+                820
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 146,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "this is really just another genre picture .",
+                  "ferrara directs the entire film with the kind of detachment that makes any given frame look like a family 's custom-made christmas card ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 130,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 125,
+                "examples": [
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "the whole thing plays out with the drowsy heaviness of synchronized swimmer wearing a wool wetsuit .",
+                  "as are its star , its attitude and its obliviousness ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 64,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 64,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "what might have been a predictably heartwarming tale is suffused with complexity .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 25,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling .",
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic ."
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "7": {
+        "seed": 7,
+        "runs": {
+          "five_class": {
+            "task": "five_class",
+            "num_labels": 5,
+            "class_names": [
+              "very negative",
+              "negative",
+              "neutral",
+              "positive",
+              "very positive"
+            ],
+            "best_epoch": 3,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 29.28821270004846,
+                "validation_seconds": 0.7835142000112683,
+                "validation": {
+                  "accuracy": 0.47593097184377836,
+                  "macro_f1": 0.43962940223093144,
+                  "weighted_f1": 0.4417328067513305,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 29.101704300148413,
+                "validation_seconds": 0.7798344001639634,
+                "validation": {
+                  "accuracy": 0.5204359673024523,
+                  "macro_f1": 0.48496929918267606,
+                  "weighted_f1": 0.5025582627117873,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 29.748798599932343,
+                "validation_seconds": 0.80585110001266,
+                "validation": {
+                  "accuracy": 0.5213442325158947,
+                  "macro_f1": 0.5108676119202434,
+                  "weighted_f1": 0.5135406121782143,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 88.13871560012922,
+            "total_validation_seconds": 2.3691997001878917,
+            "peak_cuda_allocated_gib": 2.2525978088378906,
+            "peak_cuda_reserved_gib": 2.478515625
+          },
+          "three_class": {
+            "task": "three_class",
+            "num_labels": 3,
+            "class_names": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "best_epoch": 2,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 29.879292499972507,
+                "validation_seconds": 0.8122815999668092,
+                "validation": {
+                  "accuracy": 0.7356948228882834,
+                  "macro_f1": 0.5997630254580008,
+                  "weighted_f1": 0.6802908562760749,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 30.25335199991241,
+                "validation_seconds": 0.8355153000447899,
+                "validation": {
+                  "accuracy": 0.7275204359673024,
+                  "macro_f1": 0.6597238435771372,
+                  "weighted_f1": 0.7149771679341932,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 30.573254100047052,
+                "validation_seconds": 0.8587646000087261,
+                "validation": {
+                  "accuracy": 0.7284287011807448,
+                  "macro_f1": 0.6414485618443101,
+                  "weighted_f1": 0.7056771308752803,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 90.70589859993197,
+            "total_validation_seconds": 2.506561500020325,
+            "peak_cuda_allocated_gib": 2.257213592529297,
+            "peak_cuda_reserved_gib": 2.48828125
+          }
+        },
+        "training_wall_seconds": 187.13558750017546,
+        "test_inference_seconds": {
+          "five_class": 1.659682200057432,
+          "three_class": 1.7051759001333266
+        },
+        "test": {
+          "five_class": {
+            "accuracy": 0.5352941176470588,
+            "macro_f1": 0.5171834080170321,
+            "weighted_f1": 0.528335447096496,
+            "classification_report": {
+              "very negative": {
+                "precision": 0.5092936802973977,
+                "recall": 0.4910394265232975,
+                "f1-score": 0.5,
+                "support": 279.0
+              },
+              "negative": {
+                "precision": 0.5457025920873124,
+                "recall": 0.631911532385466,
+                "f1-score": 0.5856515373352855,
+                "support": 633.0
+              },
+              "neutral": {
+                "precision": 0.4046692607003891,
+                "recall": 0.26735218508997427,
+                "f1-score": 0.3219814241486068,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.511400651465798,
+                "recall": 0.615686274509804,
+                "f1-score": 0.5587188612099644,
+                "support": 510.0
+              },
+              "very positive": {
+                "precision": 0.6765578635014837,
+                "recall": 0.5714285714285714,
+                "f1-score": 0.6195652173913043,
+                "support": 399.0
+              },
+              "accuracy": 0.5352941176470588,
+              "macro avg": {
+                "precision": 0.5295248096104762,
+                "recall": 0.5154835979874226,
+                "f1-score": 0.5171834080170321,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.5319909229825083,
+                "recall": 0.5352941176470588,
+                "f1-score": 0.528335447096496,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                137,
+                126,
+                10,
+                6,
+                0
+              ],
+              [
+                115,
+                400,
+                68,
+                48,
+                2
+              ],
+              [
+                16,
+                165,
+                104,
+                99,
+                5
+              ],
+              [
+                0,
+                33,
+                61,
+                314,
+                102
+              ],
+              [
+                1,
+                9,
+                14,
+                147,
+                228
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 165,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "a reasonably efficient mechanism , but it offers few surprises and finds its stars slumming in territory they should have avoided .",
+                  "this is really just another genre picture ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "positive",
+                "count": 147,
+                "examples": [
+                  "though the violence is far less sadistic than usual , the film is typical miike : fast , furious and full of off-the-cuff imaginative flourishes .",
+                  "the passions aroused by the discord between old and new cultures are set against the strange , stark beauty of the mideast desert , so lovingly and perceptively filmed that you can almost taste the desiccated air .",
+                  "it 's a pleasure to see seinfeld griping about the biz with buddies chris rock , garry shandling and colin quinn ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "negative",
+                "count": 126,
+                "examples": [
+                  "we never really feel involved with the story , as all of its ideas remain just that : abstract ideas .",
+                  "any one episode of the sopranos would send this ill-conceived folly to sleep with the fishes .",
+                  "the film would work much better as a video installation in a museum , where viewers would be free to leave ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very negative",
+                "count": 115,
+                "examples": [
+                  "even as lame horror flicks go , this is lame .",
+                  "culkin exudes none of the charm or charisma that might keep a more general audience even vaguely interested in his bratty character .",
+                  "the premise for this kegger comedy probably sounded brilliant four six-packs and a pitcher of margaritas in , but the film must have been written ... in the thrall of a vicious hangover ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "very positive",
+                "count": 102,
+                "examples": [
+                  "take care of my cat offers a refreshingly different slice of asian cinema .",
+                  "the movie exists for its soccer action and its fine acting .",
+                  "finally , a genre movie that delivers -- in a couple of genres , no less ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 99,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes .",
+                  "is it a total success ?"
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 68,
+                "examples": [
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "as are its star , its attitude and its obliviousness .",
+                  "director dirk shafer and co-writer greg hinton ride the dubious divide where gay porn reaches for serious drama ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 61,
+                "examples": [
+                  "jason x has cheesy effects and a hoary plot , but its macabre , self-deprecating sense of humor makes up for a lot .",
+                  "for all its failed connections , divine secrets of the ya-ya sisterhood is nurturing , in a gauzy , dithering way .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 48,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 33,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "what might have been a predictably heartwarming tale is suffused with complexity .",
+                  "as lo-fi as the special effects are , the folks who cobbled nemesis together indulge the force of humanity over hardware in a way that george lucas has long forgotten ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very negative",
+                "count": 16,
+                "examples": [
+                  "while obviously an extremely personal work , it remains inextricably stuck in an emotionally unavailable rut .",
+                  "take away all the cliches and the carbon copy scenes from every drug movie we 've seen and all you have left are john leguizamo 's cool jackets .",
+                  "there 's no way to sort out the mess in our heads and deconstruct where it all went wrong ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "neutral",
+                "count": 14,
+                "examples": [
+                  "rain is a small treasure , enveloping the viewer in a literal and spiritual torpor that is anything but cathartic .",
+                  "biggie and tupac is so single-mindedly daring , it puts far more polished documentaries to shame .",
+                  "this is one for the ages ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "neutral",
+                "count": 10,
+                "examples": [
+                  "`` an entire film about researchers quietly reading dusty old letters . ''",
+                  "let 's cut to the consumer-advice bottom line : stay home .",
+                  "so what is the point ?"
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "negative",
+                "count": 9,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "-lrb- howard -rrb- so good as leon barlow ... that he hardly seems to be acting .",
+                  "few films this year have been as resolute in their emotional nakedness ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "positive",
+                "count": 6,
+                "examples": [
+                  "de niro may enjoy the same free ride from critics afforded to clint eastwood in the lazy bloodwork .",
+                  "even the unwatchable soapdish is more original .",
+                  "if melville is creatively a great whale , this film is canned tuna ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very positive",
+                "count": 5,
+                "examples": [
+                  "the actors are so terrific at conveying their young angst , we do indeed feel for them .",
+                  "an extraordinary swedish film about the soul adventure of marriage -- the kind of intimate and character-driven film that bille august does best .",
+                  "if the ' 70 's were your idea of a good time at the movies , this will make you very happy ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very positive",
+                "count": 2,
+                "examples": [
+                  "it 's the kind of movie that ends up festooning u.s. art house screens for no reason other than the fact that it 's in french -lrb- well , mostly -rrb- with english subtitles and is magically ` significant ' because of that .",
+                  "he 'd create a movie better than this ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "very negative",
+                "count": 1,
+                "examples": [
+                  "if this movie were a book , it would be a page-turner , you ca n't wait to see what happens next ."
+                ]
+              }
+            ]
+          },
+          "three_class_direct": {
+            "accuracy": 0.7475113122171946,
+            "macro_f1": 0.6702590913607688,
+            "weighted_f1": 0.7408537464677358,
+            "classification_report": {
+              "negative": {
+                "precision": 0.8139810426540285,
+                "recall": 0.7532894736842105,
+                "f1-score": 0.7824601366742597,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.39823008849557523,
+                "recall": 0.34704370179948585,
+                "f1-score": 0.3708791208791209,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8081791626095424,
+                "recall": 0.9130913091309131,
+                "f1-score": 0.8574380165289256,
+                "support": 909.0
+              },
+              "accuracy": 0.7475113122171946,
+              "macro avg": {
+                "precision": 0.6734634312530487,
+                "recall": 0.6711414948715365,
+                "f1-score": 0.6702590913607688,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7384149656729985,
+                "recall": 0.7475113122171946,
+                "f1-score": 0.7408537464677358,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                687,
+                145,
+                80
+              ],
+              [
+                137,
+                135,
+                117
+              ],
+              [
+                20,
+                59,
+                830
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 145,
+                "examples": [
+                  "arnold 's jump from little screen to big will leave frowns on more than a few faces .",
+                  "as conceived by mr. schaeffer , christopher and grace are little more than collections of quirky traits lifted from a screenwriter 's outline and thrown at actors charged with the impossible task of making them jell .",
+                  "but what saves lives on the freeway does not necessarily make for persuasive viewing ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 137,
+                "examples": [
+                  "this is really just another genre picture .",
+                  "ferrara directs the entire film with the kind of detachment that makes any given frame look like a family 's custom-made christmas card .",
+                  "a heavy reliance on cgi technology is beginning to creep into the series ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 117,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 80,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 59,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "much monkeyfun for all .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 20,
+                "examples": [
+                  "it 's a sly wink to the others without becoming a postmodern joke , made creepy by its `` men in a sardine can '' warped logic .",
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic .",
+                  "what you would end up with if you took orwell , bradbury , kafka , george lucas and the wachowski brothers and threw them into a blender ."
+                ]
+              }
+            ]
+          },
+          "three_class_aggregated_from_five_class_probabilities": {
+            "accuracy": 0.7583710407239819,
+            "macro_f1": 0.6591357060917641,
+            "weighted_f1": 0.7406480410262095,
+            "classification_report": {
+              "negative": {
+                "precision": 0.7724137931034483,
+                "recall": 0.8596491228070176,
+                "f1-score": 0.813700051894136,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.4152542372881356,
+                "recall": 0.2519280205655527,
+                "f1-score": 0.3136,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8279457768508863,
+                "recall": 0.8734873487348734,
+                "f1-score": 0.8501070663811563,
+                "support": 909.0
+              },
+              "accuracy": 0.7583710407239819,
+              "macro avg": {
+                "precision": 0.6718712690808234,
+                "recall": 0.6616881640358145,
+                "f1-score": 0.6591357060917641,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7323882302139753,
+                "recall": 0.7583710407239819,
+                "f1-score": 0.7406480410262095,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                784,
+                70,
+                58
+              ],
+              [
+                184,
+                98,
+                107
+              ],
+              [
+                47,
+                68,
+                794
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 184,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "a reasonably efficient mechanism , but it offers few surprises and finds its stars slumming in territory they should have avoided .",
+                  "this is really just another genre picture ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 107,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes .",
+                  "is it a total success ?"
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 70,
+                "examples": [
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "as are its star , its attitude and its obliviousness .",
+                  "imagine if you will a tony hawk skating video interspliced with footage from behind enemy lines and set to jersey shore techno ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 68,
+                "examples": [
+                  "jason x has cheesy effects and a hoary plot , but its macabre , self-deprecating sense of humor makes up for a lot .",
+                  "for all its failed connections , divine secrets of the ya-ya sisterhood is nurturing , in a gauzy , dithering way .",
+                  "this cuddly sequel to the 1999 hit is a little more visually polished , a little funnier , and a little more madcap ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 58,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 47,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "much monkeyfun for all .",
+                  "what might have been a predictably heartwarming tale is suffused with complexity ."
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "17": {
+        "seed": 17,
+        "runs": {
+          "five_class": {
+            "task": "five_class",
+            "num_labels": 5,
+            "class_names": [
+              "very negative",
+              "negative",
+              "neutral",
+              "positive",
+              "very positive"
+            ],
+            "best_epoch": 3,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 30.76261159987189,
+                "validation_seconds": 0.8511161000933498,
+                "validation": {
+                  "accuracy": 0.46866485013623976,
+                  "macro_f1": 0.4322747483801517,
+                  "weighted_f1": 0.43123065796194715,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 30.70593550009653,
+                "validation_seconds": 0.829294899944216,
+                "validation": {
+                  "accuracy": 0.49318801089918257,
+                  "macro_f1": 0.4460898907260046,
+                  "weighted_f1": 0.47393688985167653,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 30.871032200055197,
+                "validation_seconds": 0.8289040999952704,
+                "validation": {
+                  "accuracy": 0.49591280653950953,
+                  "macro_f1": 0.48833951376232954,
+                  "weighted_f1": 0.49111929249300296,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 92.33957930002362,
+            "total_validation_seconds": 2.509315100032836,
+            "peak_cuda_allocated_gib": 2.2514991760253906,
+            "peak_cuda_reserved_gib": 2.474609375
+          },
+          "three_class": {
+            "task": "three_class",
+            "num_labels": 3,
+            "class_names": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "best_epoch": 2,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 30.851776900002733,
+                "validation_seconds": 0.8375578001141548,
+                "validation": {
+                  "accuracy": 0.7293369663941871,
+                  "macro_f1": 0.55826475135917,
+                  "weighted_f1": 0.6540101660106218,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 30.82872710004449,
+                "validation_seconds": 0.8514272999018431,
+                "validation": {
+                  "accuracy": 0.7275204359673024,
+                  "macro_f1": 0.6646254378939039,
+                  "weighted_f1": 0.7194691750725986,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 30.826495199929923,
+                "validation_seconds": 0.8569404999725521,
+                "validation": {
+                  "accuracy": 0.7329700272479565,
+                  "macro_f1": 0.6600327853502809,
+                  "weighted_f1": 0.7177273620745149,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 92.50699919997714,
+            "total_validation_seconds": 2.54592559998855,
+            "peak_cuda_allocated_gib": 2.249523162841797,
+            "peak_cuda_reserved_gib": 2.470703125
+          }
+        },
+        "training_wall_seconds": 192.02764690015465,
+        "test_inference_seconds": {
+          "five_class": 1.66153490007855,
+          "three_class": 1.682351800147444
+        },
+        "test": {
+          "five_class": {
+            "accuracy": 0.5389140271493212,
+            "macro_f1": 0.5300104758518907,
+            "weighted_f1": 0.5390977066460659,
+            "classification_report": {
+              "very negative": {
+                "precision": 0.5779816513761468,
+                "recall": 0.45161290322580644,
+                "f1-score": 0.5070422535211268,
+                "support": 279.0
+              },
+              "negative": {
+                "precision": 0.6006493506493507,
+                "recall": 0.584518167456556,
+                "f1-score": 0.5924739791833467,
+                "support": 633.0
+              },
+              "neutral": {
+                "precision": 0.3677581863979849,
+                "recall": 0.37532133676092544,
+                "f1-score": 0.37150127226463103,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.5051194539249146,
+                "recall": 0.5803921568627451,
+                "f1-score": 0.5401459854014599,
+                "support": 510.0
+              },
+              "very positive": {
+                "precision": 0.6437659033078881,
+                "recall": 0.6340852130325815,
+                "f1-score": 0.6388888888888888,
+                "support": 399.0
+              },
+              "accuracy": 0.5389140271493212,
+              "macro avg": {
+                "precision": 0.539054909131257,
+                "recall": 0.525185955467723,
+                "f1-score": 0.5300104758518907,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.5425336520929203,
+                "recall": 0.5389140271493212,
+                "f1-score": 0.5390977066460659,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                126,
+                120,
+                23,
+                9,
+                1
+              ],
+              [
+                80,
+                370,
+                134,
+                43,
+                6
+              ],
+              [
+                11,
+                110,
+                146,
+                114,
+                8
+              ],
+              [
+                0,
+                12,
+                77,
+                296,
+                125
+              ],
+              [
+                1,
+                4,
+                17,
+                124,
+                253
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 134,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "but what saves lives on the freeway does not necessarily make for persuasive viewing ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "very positive",
+                "count": 125,
+                "examples": [
+                  "take care of my cat offers a refreshingly different slice of asian cinema .",
+                  "the movie exists for its soccer action and its fine acting .",
+                  "most new movies have a bright sheen ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "positive",
+                "count": 124,
+                "examples": [
+                  "though the violence is far less sadistic than usual , the film is typical miike : fast , furious and full of off-the-cuff imaginative flourishes .",
+                  "the passions aroused by the discord between old and new cultures are set against the strange , stark beauty of the mideast desert , so lovingly and perceptively filmed that you can almost taste the desiccated air .",
+                  "it 's a pleasure to see seinfeld griping about the biz with buddies chris rock , garry shandling and colin quinn ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "negative",
+                "count": 120,
+                "examples": [
+                  "we never really feel involved with the story , as all of its ideas remain just that : abstract ideas .",
+                  "when a set of pre-shooting guidelines a director came up with for his actors turns out to be cleverer , better written and of considerable more interest than the finished film , that 's a bad sign .",
+                  "any one episode of the sopranos would send this ill-conceived folly to sleep with the fishes ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 114,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes .",
+                  "sometimes , fond memories should stay in the past : a lesson this film teaches all too well ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 110,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "this is really just another genre picture .",
+                  "ferrara directs the entire film with the kind of detachment that makes any given frame look like a family 's custom-made christmas card ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very negative",
+                "count": 80,
+                "examples": [
+                  "even as lame horror flicks go , this is lame .",
+                  "not ` terrible filmmaking ' bad , but more like , ' i once had a nightmare like this , and it 's now coming true ' bad .",
+                  "the movie succumbs to being nothing more than a formulaic chase in the dark ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 77,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at .",
+                  "as lo-fi as the special effects are , the folks who cobbled nemesis together indulge the force of humanity over hardware in a way that george lucas has long forgotten ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 43,
+                "examples": [
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "the plot is straight off the shelf , the performances are television - caliber and the message of providing solace through deception is a little creepy .",
+                  "borrows from so many literary and cinematic sources that this future world feels absolutely deja vu ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "neutral",
+                "count": 23,
+                "examples": [
+                  "spousal abuse is a major problem in contemporary society , but the film reduces this domestic tragedy to florid melodrama .",
+                  "this self-infatuated goofball is far from the only thing wrong with the clumsy comedy stealing harvard , but he 's the most obvious one .",
+                  "let 's cut to the consumer-advice bottom line : stay home ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "neutral",
+                "count": 17,
+                "examples": [
+                  "like dickens with his passages , mcgrath crafts quite moving scenes throughout his resolutely dramatic variation on the novel .",
+                  "rain is a small treasure , enveloping the viewer in a literal and spiritual torpor that is anything but cathartic .",
+                  "biggie and tupac is so single-mindedly daring , it puts far more polished documentaries to shame ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 12,
+                "examples": [
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic .",
+                  "what you would end up with if you took orwell , bradbury , kafka , george lucas and the wachowski brothers and threw them into a blender .",
+                  "roger michell , who did an appealing job directing persuasion and notting hill in england , gets too artsy in his american debut ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very negative",
+                "count": 11,
+                "examples": [
+                  "take away all the cliches and the carbon copy scenes from every drug movie we 've seen and all you have left are john leguizamo 's cool jackets .",
+                  "there 's no way to sort out the mess in our heads and deconstruct where it all went wrong .",
+                  "it seems just a long , convoluted ploy to get men into drag -- period drag , no less ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "positive",
+                "count": 9,
+                "examples": [
+                  "abandons all pretense of creating historical context and waltzes off into a hectic soap about the ups and downs of the heavy breathing between the two artists .",
+                  "de niro may enjoy the same free ride from critics afforded to clint eastwood in the lazy bloodwork .",
+                  "the backyard battles you staged with your green plastic army men were more exciting and almost certainly made more sense ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very positive",
+                "count": 8,
+                "examples": [
+                  "a well-made , thoughtful , well-acted clunker , but a clunker nonetheless .",
+                  "an extraordinary swedish film about the soul adventure of marriage -- the kind of intimate and character-driven film that bille august does best .",
+                  "if the ' 70 's were your idea of a good time at the movies , this will make you very happy ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very positive",
+                "count": 6,
+                "examples": [
+                  "a well acted and well intentioned snoozer .",
+                  "truth to tell , if you 've seen more than half-a-dozen horror films , there 's nothing here you have n't seen before .",
+                  "thirty years ago , it would have been groundbreaking ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "negative",
+                "count": 4,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "-lrb- howard -rrb- so good as leon barlow ... that he hardly seems to be acting .",
+                  "few films this year have been as resolute in their emotional nakedness ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "very positive",
+                "count": 1,
+                "examples": [
+                  "it would be hard to think of a recent movie that has worked this hard to achieve this little fun ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "very negative",
+                "count": 1,
+                "examples": [
+                  "it 's one of the saddest films i have ever seen that still manages to be uplifting but not overly sentimental ."
+                ]
+              }
+            ]
+          },
+          "three_class_direct": {
+            "accuracy": 0.7303167420814479,
+            "macro_f1": 0.659347427928143,
+            "weighted_f1": 0.7314986857394948,
+            "classification_report": {
+              "negative": {
+                "precision": 0.8073286052009456,
+                "recall": 0.7489035087719298,
+                "f1-score": 0.7770193401592719,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.34474327628361856,
+                "recall": 0.36246786632390743,
+                "f1-score": 0.3533834586466165,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8272251308900523,
+                "recall": 0.8690869086908691,
+                "f1-score": 0.8476394849785408,
+                "support": 909.0
+              },
+              "accuracy": 0.7303167420814479,
+              "macro avg": {
+                "precision": 0.6597656707915389,
+                "recall": 0.6601527612622354,
+                "f1-score": 0.659347427928143,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7340888988220126,
+                "recall": 0.7303167420814479,
+                "f1-score": 0.7314986857394948,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                683,
+                177,
+                52
+              ],
+              [
+                135,
+                141,
+                113
+              ],
+              [
+                28,
+                91,
+                790
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 177,
+                "examples": [
+                  "arnold 's jump from little screen to big will leave frowns on more than a few faces .",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "but what saves lives on the freeway does not necessarily make for persuasive viewing ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 135,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "this is really just another genre picture .",
+                  "ferrara directs the entire film with the kind of detachment that makes any given frame look like a family 's custom-made christmas card ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 113,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 91,
+                "examples": [
+                  "jason x has cheesy effects and a hoary plot , but its macabre , self-deprecating sense of humor makes up for a lot .",
+                  "what might have been a predictably heartwarming tale is suffused with complexity .",
+                  "the movie is well shot and very tragic , and one to ponder after the credits roll ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 52,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "the plot is straight off the shelf , the performances are television - caliber and the message of providing solace through deception is a little creepy ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 28,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "much monkeyfun for all .",
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling ."
+                ]
+              }
+            ]
+          },
+          "three_class_aggregated_from_five_class_probabilities": {
+            "accuracy": 0.7470588235294118,
+            "macro_f1": 0.6747157760962988,
+            "weighted_f1": 0.7450655076227363,
+            "classification_report": {
+              "negative": {
+                "precision": 0.83451536643026,
+                "recall": 0.7741228070175439,
+                "f1-score": 0.8031854379977247,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.3829787234042553,
+                "recall": 0.37017994858611825,
+                "f1-score": 0.3764705882352941,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8107287449392713,
+                "recall": 0.8811881188118812,
+                "f1-score": 0.8444913020558777,
+                "support": 909.0
+              },
+              "accuracy": 0.7470588235294118,
+              "macro avg": {
+                "precision": 0.6760742782579289,
+                "recall": 0.675163624805181,
+                "f1-score": 0.6747157760962988,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.745253016623733,
+                "recall": 0.7470588235294118,
+                "f1-score": 0.7450655076227363,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                706,
+                142,
+                64
+              ],
+              [
+                122,
+                144,
+                123
+              ],
+              [
+                18,
+                90,
+                801
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 142,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "but what saves lives on the freeway does not necessarily make for persuasive viewing ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 123,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes .",
+                  "sometimes , fond memories should stay in the past : a lesson this film teaches all too well ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 122,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "this is really just another genre picture .",
+                  "ferrara directs the entire film with the kind of detachment that makes any given frame look like a family 's custom-made christmas card ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 90,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at .",
+                  "as lo-fi as the special effects are , the folks who cobbled nemesis together indulge the force of humanity over hardware in a way that george lucas has long forgotten ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 64,
+                "examples": [
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "the plot is straight off the shelf , the performances are television - caliber and the message of providing solace through deception is a little creepy .",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 18,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "it 's one of the saddest films i have ever seen that still manages to be uplifting but not overly sentimental .",
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic ."
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "123": {
+        "seed": 123,
+        "runs": {
+          "five_class": {
+            "task": "five_class",
+            "num_labels": 5,
+            "class_names": [
+              "very negative",
+              "negative",
+              "neutral",
+              "positive",
+              "very positive"
+            ],
+            "best_epoch": 2,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 31.01657360000536,
+                "validation_seconds": 0.8566100001335144,
+                "validation": {
+                  "accuracy": 0.4986376021798365,
+                  "macro_f1": 0.4873900241536517,
+                  "weighted_f1": 0.4912602920874932,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 31.13963170000352,
+                "validation_seconds": 0.8510000999085605,
+                "validation": {
+                  "accuracy": 0.5267938237965486,
+                  "macro_f1": 0.5078171384362649,
+                  "weighted_f1": 0.5148559262122981,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 30.950767599977553,
+                "validation_seconds": 0.8492445999290794,
+                "validation": {
+                  "accuracy": 0.5104450499545867,
+                  "macro_f1": 0.504953530734815,
+                  "weighted_f1": 0.5068021376241324,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 93.10697289998643,
+            "total_validation_seconds": 2.5568546999711543,
+            "peak_cuda_allocated_gib": 2.2510108947753906,
+            "peak_cuda_reserved_gib": 2.482421875
+          },
+          "three_class": {
+            "task": "three_class",
+            "num_labels": 3,
+            "class_names": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "best_epoch": 3,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 31.198531800182536,
+                "validation_seconds": 0.8503597998060286,
+                "validation": {
+                  "accuracy": 0.7447774750227066,
+                  "macro_f1": 0.6509425063296812,
+                  "weighted_f1": 0.7142002214098693,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 31.319233800051734,
+                "validation_seconds": 0.8576815000269562,
+                "validation": {
+                  "accuracy": 0.7384196185286104,
+                  "macro_f1": 0.6247383151798344,
+                  "weighted_f1": 0.697278013913867,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 31.277838099980727,
+                "validation_seconds": 0.8498933000955731,
+                "validation": {
+                  "accuracy": 0.7238873751135332,
+                  "macro_f1": 0.6600966539749754,
+                  "weighted_f1": 0.7144817401062662,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 93.795603700215,
+            "total_validation_seconds": 2.557934599928558,
+            "peak_cuda_allocated_gib": 2.248058319091797,
+            "peak_cuda_reserved_gib": 2.4765625
+          }
+        },
+        "training_wall_seconds": 194.0141985998489,
+        "test_inference_seconds": {
+          "five_class": 1.6643848000094295,
+          "three_class": 1.7031283001415431
+        },
+        "test": {
+          "five_class": {
+            "accuracy": 0.5203619909502263,
+            "macro_f1": 0.4926401536963302,
+            "weighted_f1": 0.5104970966737284,
+            "classification_report": {
+              "very negative": {
+                "precision": 0.541871921182266,
+                "recall": 0.3942652329749104,
+                "f1-score": 0.45643153526970953,
+                "support": 279.0
+              },
+              "negative": {
+                "precision": 0.5611111111111111,
+                "recall": 0.6382306477093207,
+                "f1-score": 0.5971914264597191,
+                "support": 633.0
+              },
+              "neutral": {
+                "precision": 0.3485915492957746,
+                "recall": 0.2544987146529563,
+                "f1-score": 0.29420505200594355,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.4817813765182186,
+                "recall": 0.7,
+                "f1-score": 0.5707434052757794,
+                "support": 510.0
+              },
+              "very positive": {
+                "precision": 0.6870229007633588,
+                "recall": 0.45112781954887216,
+                "f1-score": 0.5446293494704992,
+                "support": 399.0
+              },
+              "accuracy": 0.5203619909502263,
+              "macro avg": {
+                "precision": 0.5240757717741459,
+                "recall": 0.48762448297721195,
+                "f1-score": 0.4926401536963302,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.5257006115149835,
+                "recall": 0.5203619909502263,
+                "f1-score": 0.5104970966737284,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                110,
+                138,
+                19,
+                12,
+                0
+              ],
+              [
+                81,
+                404,
+                96,
+                50,
+                2
+              ],
+              [
+                12,
+                150,
+                99,
+                126,
+                2
+              ],
+              [
+                0,
+                20,
+                55,
+                357,
+                78
+              ],
+              [
+                0,
+                8,
+                15,
+                196,
+                180
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "very positive",
+                "predicted_class": "positive",
+                "count": 196,
+                "examples": [
+                  "though the violence is far less sadistic than usual , the film is typical miike : fast , furious and full of off-the-cuff imaginative flourishes .",
+                  "the passions aroused by the discord between old and new cultures are set against the strange , stark beauty of the mideast desert , so lovingly and perceptively filmed that you can almost taste the desiccated air .",
+                  "it 's a pleasure to see seinfeld griping about the biz with buddies chris rock , garry shandling and colin quinn ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 150,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "a reasonably efficient mechanism , but it offers few surprises and finds its stars slumming in territory they should have avoided .",
+                  "this is really just another genre picture ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "negative",
+                "count": 138,
+                "examples": [
+                  "a gob of drivel so sickly sweet , even the eager consumers of moore 's pasteurized ditties will retch it up like rancid cr\u00e8me br\u00fbl\u00e9e .",
+                  "we never really feel involved with the story , as all of its ideas remain just that : abstract ideas .",
+                  "when a set of pre-shooting guidelines a director came up with for his actors turns out to be cleverer , better written and of considerable more interest than the finished film , that 's a bad sign ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 126,
+                "examples": [
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes .",
+                  "is it a total success ?"
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 96,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "as are its star , its attitude and its obliviousness .",
+                  "director dirk shafer and co-writer greg hinton ride the dubious divide where gay porn reaches for serious drama ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very negative",
+                "count": 81,
+                "examples": [
+                  "no movement , no yuks , not much of anything .",
+                  "even as lame horror flicks go , this is lame .",
+                  "not ` terrible filmmaking ' bad , but more like , ' i once had a nightmare like this , and it 's now coming true ' bad ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "very positive",
+                "count": 78,
+                "examples": [
+                  "for the first time in several years , mr. allen has surpassed himself with the magic he 's spun with the hollywood empress of ms. leoni 's ellie .",
+                  "one scarcely needs the subtitles to enjoy this colorful action farce .",
+                  "a well-made and often lovely depiction of the mysteries of friendship ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 55,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "what might have been a predictably heartwarming tale is suffused with complexity .",
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 50,
+                "examples": [
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 20,
+                "examples": [
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at .",
+                  "as lo-fi as the special effects are , the folks who cobbled nemesis together indulge the force of humanity over hardware in a way that george lucas has long forgotten .",
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "neutral",
+                "count": 19,
+                "examples": [
+                  "this self-infatuated goofball is far from the only thing wrong with the clumsy comedy stealing harvard , but he 's the most obvious one .",
+                  "so what is the point ?",
+                  "it took 19 predecessors to get this ?"
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "neutral",
+                "count": 15,
+                "examples": [
+                  "-lrb- howard -rrb- so good as leon barlow ... that he hardly seems to be acting .",
+                  "a charming , quirky and leisurely paced scottish comedy -- except with an outrageous central gimmick that could have been a reject from monty python 's meaning of life .",
+                  "you 'll be left with the sensation of having just witnessed a great performance and , perhaps , give in to the urge to get on your feet and shake it ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "positive",
+                "count": 12,
+                "examples": [
+                  "de niro may enjoy the same free ride from critics afforded to clint eastwood in the lazy bloodwork .",
+                  "the backyard battles you staged with your green plastic army men were more exciting and almost certainly made more sense .",
+                  "but in its child-centered , claustrophobic context , it can be just as frightening and disturbing -- even punishing ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very negative",
+                "count": 12,
+                "examples": [
+                  "there 's no way to sort out the mess in our heads and deconstruct where it all went wrong .",
+                  "it seems just a long , convoluted ploy to get men into drag -- period drag , no less .",
+                  "all prints of this film should be sent to and buried on pluto ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "negative",
+                "count": 8,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "biggie and tupac is so single-mindedly daring , it puts far more polished documentaries to shame .",
+                  "few films this year have been as resolute in their emotional nakedness ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very positive",
+                "count": 2,
+                "examples": [
+                  "it 's the kind of movie that ends up festooning u.s. art house screens for no reason other than the fact that it 's in french -lrb- well , mostly -rrb- with english subtitles and is magically ` significant ' because of that .",
+                  "like its two predecessors , 1983 's koyaanisqatsi and 1988 's powaqqatsi , the cinematic collage naqoyqatsi could be the most navel-gazing film ever ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very positive",
+                "count": 2,
+                "examples": [
+                  "an extraordinary swedish film about the soul adventure of marriage -- the kind of intimate and character-driven film that bille august does best .",
+                  "a gorgeous , somnolent show that is splendidly mummified and thoroughly unsurprising ."
+                ]
+              }
+            ]
+          },
+          "three_class_direct": {
+            "accuracy": 0.7316742081447963,
+            "macro_f1": 0.6571807953761039,
+            "weighted_f1": 0.7294916399079958,
+            "classification_report": {
+              "negative": {
+                "precision": 0.8231631382316313,
+                "recall": 0.7247807017543859,
+                "f1-score": 0.7708454810495626,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.35142118863049093,
+                "recall": 0.3496143958868895,
+                "f1-score": 0.35051546391752575,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.803921568627451,
+                "recall": 0.9020902090209021,
+                "f1-score": 0.8501814411612234,
+                "support": 909.0
+              },
+              "accuracy": 0.7316742081447963,
+              "macro avg": {
+                "precision": 0.6595019651631912,
+                "recall": 0.6588284355540592,
+                "f1-score": 0.6571807953761039,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7322137241298017,
+                "recall": 0.7316742081447963,
+                "f1-score": 0.7294916399079958,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                661,
+                179,
+                72
+              ],
+              [
+                125,
+                136,
+                128
+              ],
+              [
+                17,
+                72,
+                820
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 179,
+                "examples": [
+                  "as conceived by mr. schaeffer , christopher and grace are little more than collections of quirky traits lifted from a screenwriter 's outline and thrown at actors charged with the impossible task of making them jell .",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "but what saves lives on the freeway does not necessarily make for persuasive viewing ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 128,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 125,
+                "examples": [
+                  "this is really just another genre picture .",
+                  "dissing a bond movie is quite like calling a dog stupid , but when it has the temerity to run over two hours , you feel like winding up with a kick .",
+                  "the marquis de sade could n't have been as dull a person as this film makes him out to be ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 72,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "as are its star , its attitude and its obliviousness ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 72,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "the movie is well shot and very tragic , and one to ponder after the credits roll .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 17,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "biggie and tupac is so single-mindedly daring , it puts far more polished documentaries to shame .",
+                  "this is n't a narrative film -- i do n't know if it 's possible to make a narrative film about september 11th , though i 'm sure some will try -- but it 's as close as anyone has dared to come ."
+                ]
+              }
+            ]
+          },
+          "three_class_aggregated_from_five_class_probabilities": {
+            "accuracy": 0.7470588235294118,
+            "macro_f1": 0.6420493012383116,
+            "weighted_f1": 0.7282465720101934,
+            "classification_report": {
+              "negative": {
+                "precision": 0.7832460732984293,
+                "recall": 0.8201754385964912,
+                "f1-score": 0.8012854847348688,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.3625,
+                "recall": 0.2236503856041131,
+                "f1-score": 0.2766295707472178,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8039408866995074,
+                "recall": 0.8976897689768977,
+                "f1-score": 0.8482328482328483,
+                "support": 909.0
+              },
+              "accuracy": 0.7470588235294118,
+              "macro avg": {
+                "precision": 0.6498956533326455,
+                "recall": 0.6471718643925006,
+                "f1-score": 0.6420493012383116,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7176991786687872,
+                "recall": 0.7470588235294118,
+                "f1-score": 0.7282465720101934,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                748,
+                96,
+                68
+              ],
+              [
+                171,
+                87,
+                131
+              ],
+              [
+                36,
+                57,
+                816
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 171,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "a reasonably efficient mechanism , but it offers few surprises and finds its stars slumming in territory they should have avoided .",
+                  "sometimes , fond memories should stay in the past : a lesson this film teaches all too well ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 131,
+                "examples": [
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes .",
+                  "is it a total success ?"
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 96,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "as are its star , its attitude and its obliviousness .",
+                  "imagine if you will a tony hawk skating video interspliced with footage from behind enemy lines and set to jersey shore techno ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 68,
+                "examples": [
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 57,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "what might have been a predictably heartwarming tale is suffused with complexity .",
+                  "while not as aggressively impressive as its american counterpart , `` in the bedroom , '' moretti 's film makes its own , quieter observations"
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 36,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at .",
+                  "as lo-fi as the special effects are , the folks who cobbled nemesis together indulge the force of humanity over hardware in a way that george lucas has long forgotten ."
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "2024": {
+        "seed": 2024,
+        "runs": {
+          "five_class": {
+            "task": "five_class",
+            "num_labels": 5,
+            "class_names": [
+              "very negative",
+              "negative",
+              "neutral",
+              "positive",
+              "very positive"
+            ],
+            "best_epoch": 3,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 31.198634000029415,
+                "validation_seconds": 0.8664392000064254,
+                "validation": {
+                  "accuracy": 0.4895549500454133,
+                  "macro_f1": 0.43374193058184973,
+                  "weighted_f1": 0.44168741879139656,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 30.966770899947733,
+                "validation_seconds": 0.8696751999668777,
+                "validation": {
+                  "accuracy": 0.522252497729337,
+                  "macro_f1": 0.49507771004800316,
+                  "weighted_f1": 0.5070631045057977,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 31.31548079987988,
+                "validation_seconds": 0.8551131999120116,
+                "validation": {
+                  "accuracy": 0.5113533151680291,
+                  "macro_f1": 0.5013665323972508,
+                  "weighted_f1": 0.509016167267074,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 93.48088569985703,
+            "total_validation_seconds": 2.5912275998853147,
+            "peak_cuda_allocated_gib": 2.2422218322753906,
+            "peak_cuda_reserved_gib": 2.470703125
+          },
+          "three_class": {
+            "task": "three_class",
+            "num_labels": 3,
+            "class_names": [
+              "negative",
+              "neutral",
+              "positive"
+            ],
+            "best_epoch": 3,
+            "selection_metric": "validation macro F1",
+            "validation_history": [
+              {
+                "epoch": 1,
+                "training_seconds": 31.285899699898437,
+                "validation_seconds": 0.8731943999882787,
+                "validation": {
+                  "accuracy": 0.7238873751135332,
+                  "macro_f1": 0.5542848768934352,
+                  "weighted_f1": 0.6492975776484801,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 2,
+                "training_seconds": 31.369906099978834,
+                "validation_seconds": 0.8815436000004411,
+                "validation": {
+                  "accuracy": 0.7338782924613987,
+                  "macro_f1": 0.6288868089499005,
+                  "weighted_f1": 0.6985747552353764,
+                  "examples": 1101
+                }
+              },
+              {
+                "epoch": 3,
+                "training_seconds": 31.311793599976227,
+                "validation_seconds": 0.8597519001923501,
+                "validation": {
+                  "accuracy": 0.7247956403269755,
+                  "macro_f1": 0.6527023376363686,
+                  "weighted_f1": 0.7115965349696037,
+                  "examples": 1101
+                }
+              }
+            ],
+            "total_training_seconds": 93.9675993998535,
+            "total_validation_seconds": 2.61448990018107,
+            "peak_cuda_allocated_gib": 2.242321014404297,
+            "peak_cuda_reserved_gib": 2.474609375
+          }
+        },
+        "training_wall_seconds": 194.89806949999183,
+        "test_inference_seconds": {
+          "five_class": 1.6542874998413026,
+          "three_class": 1.6766632001381367
+        },
+        "test": {
+          "five_class": {
+            "accuracy": 0.5257918552036199,
+            "macro_f1": 0.5212636732426097,
+            "weighted_f1": 0.5272257065504723,
+            "classification_report": {
+              "very negative": {
+                "precision": 0.5232974910394266,
+                "recall": 0.5232974910394266,
+                "f1-score": 0.5232974910394266,
+                "support": 279.0
+              },
+              "negative": {
+                "precision": 0.6081871345029239,
+                "recall": 0.4928909952606635,
+                "f1-score": 0.5445026178010471,
+                "support": 633.0
+              },
+              "neutral": {
+                "precision": 0.36875,
+                "recall": 0.455012853470437,
+                "f1-score": 0.40736478711162255,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.5087719298245614,
+                "recall": 0.6823529411764706,
+                "f1-score": 0.5829145728643216,
+                "support": 510.0
+              },
+              "very positive": {
+                "precision": 0.7047244094488189,
+                "recall": 0.44862155388471175,
+                "f1-score": 0.5482388973966309,
+                "support": 399.0
+              },
+              "accuracy": 0.5257918552036199,
+              "macro avg": {
+                "precision": 0.5427461929631462,
+                "recall": 0.5204351669663418,
+                "f1-score": 0.5212636732426097,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.5498121853940978,
+                "recall": 0.5257918552036199,
+                "f1-score": 0.5272257065504723,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                146,
+                91,
+                35,
+                7,
+                0
+              ],
+              [
+                112,
+                312,
+                166,
+                41,
+                2
+              ],
+              [
+                20,
+                94,
+                177,
+                95,
+                3
+              ],
+              [
+                1,
+                13,
+                78,
+                348,
+                70
+              ],
+              [
+                0,
+                3,
+                24,
+                193,
+                179
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "very positive",
+                "predicted_class": "positive",
+                "count": 193,
+                "examples": [
+                  "though the violence is far less sadistic than usual , the film is typical miike : fast , furious and full of off-the-cuff imaginative flourishes .",
+                  "the passions aroused by the discord between old and new cultures are set against the strange , stark beauty of the mideast desert , so lovingly and perceptively filmed that you can almost taste the desiccated air .",
+                  "it 's a pleasure to see seinfeld griping about the biz with buddies chris rock , garry shandling and colin quinn ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 166,
+                "examples": [
+                  "arnold 's jump from little screen to big will leave frowns on more than a few faces .",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "but what saves lives on the freeway does not necessarily make for persuasive viewing ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very negative",
+                "count": 112,
+                "examples": [
+                  "even as lame horror flicks go , this is lame .",
+                  "culkin exudes none of the charm or charisma that might keep a more general audience even vaguely interested in his bratty character .",
+                  "not ` terrible filmmaking ' bad , but more like , ' i once had a nightmare like this , and it 's now coming true ' bad ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 95,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 94,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "a reasonably efficient mechanism , but it offers few surprises and finds its stars slumming in territory they should have avoided .",
+                  "this is really just another genre picture ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "negative",
+                "count": 91,
+                "examples": [
+                  "we never really feel involved with the story , as all of its ideas remain just that : abstract ideas .",
+                  "when a set of pre-shooting guidelines a director came up with for his actors turns out to be cleverer , better written and of considerable more interest than the finished film , that 's a bad sign .",
+                  "any one episode of the sopranos would send this ill-conceived folly to sleep with the fishes ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 78,
+                "examples": [
+                  "jason x has cheesy effects and a hoary plot , but its macabre , self-deprecating sense of humor makes up for a lot .",
+                  "the movie is well shot and very tragic , and one to ponder after the credits roll .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "very positive",
+                "count": 70,
+                "examples": [
+                  "take care of my cat offers a refreshingly different slice of asian cinema .",
+                  "for the first time in several years , mr. allen has surpassed himself with the magic he 's spun with the hollywood empress of ms. leoni 's ellie .",
+                  "a well-made and often lovely depiction of the mysteries of friendship ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 41,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "neutral",
+                "count": 35,
+                "examples": [
+                  "abandons all pretense of creating historical context and waltzes off into a hectic soap about the ups and downs of the heavy breathing between the two artists .",
+                  "spousal abuse is a major problem in contemporary society , but the film reduces this domestic tragedy to florid melodrama .",
+                  "this self-infatuated goofball is far from the only thing wrong with the clumsy comedy stealing harvard , but he 's the most obvious one ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "neutral",
+                "count": 24,
+                "examples": [
+                  "it 's one of the saddest films i have ever seen that still manages to be uplifting but not overly sentimental .",
+                  "rain is a small treasure , enveloping the viewer in a literal and spiritual torpor that is anything but cathartic .",
+                  "emerges as something rare , an issue movie that 's so honest and keenly observed that it does n't feel like one ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very negative",
+                "count": 20,
+                "examples": [
+                  "dissing a bond movie is quite like calling a dog stupid , but when it has the temerity to run over two hours , you feel like winding up with a kick .",
+                  "while obviously an extremely personal work , it remains inextricably stuck in an emotionally unavailable rut .",
+                  "take away all the cliches and the carbon copy scenes from every drug movie we 've seen and all you have left are john leguizamo 's cool jackets ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 13,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling .",
+                  "-lrb- fessenden -rrb- is much more into ambiguity and creating mood than he is for on screen thrills"
+                ]
+              },
+              {
+                "true_class": "very negative",
+                "predicted_class": "positive",
+                "count": 7,
+                "examples": [
+                  "de niro may enjoy the same free ride from critics afforded to clint eastwood in the lazy bloodwork .",
+                  "the backyard battles you staged with your green plastic army men were more exciting and almost certainly made more sense .",
+                  "it would be hard to think of a recent movie that has worked this hard to achieve this little fun ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "very positive",
+                "count": 3,
+                "examples": [
+                  "an extraordinary swedish film about the soul adventure of marriage -- the kind of intimate and character-driven film that bille august does best .",
+                  "if the ' 70 's were your idea of a good time at the movies , this will make you very happy .",
+                  "even if you feel like you 've seen this movie a thousand times before , it is kind of enjoyable thanks mainly to belushi 's easy-going likableness ."
+                ]
+              },
+              {
+                "true_class": "very positive",
+                "predicted_class": "negative",
+                "count": 3,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "biggie and tupac is so single-mindedly daring , it puts far more polished documentaries to shame .",
+                  "few films this year have been as resolute in their emotional nakedness ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "very positive",
+                "count": 2,
+                "examples": [
+                  "it 's the kind of movie that ends up festooning u.s. art house screens for no reason other than the fact that it 's in french -lrb- well , mostly -rrb- with english subtitles and is magically ` significant ' because of that .",
+                  "like its two predecessors , 1983 's koyaanisqatsi and 1988 's powaqqatsi , the cinematic collage naqoyqatsi could be the most navel-gazing film ever ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "very negative",
+                "count": 1,
+                "examples": [
+                  "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic ."
+                ]
+              }
+            ]
+          },
+          "three_class_direct": {
+            "accuracy": 0.7352941176470589,
+            "macro_f1": 0.6640448830092293,
+            "weighted_f1": 0.7356914836557922,
+            "classification_report": {
+              "negative": {
+                "precision": 0.8149038461538461,
+                "recall": 0.743421052631579,
+                "f1-score": 0.7775229357798165,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.3530864197530864,
+                "recall": 0.3676092544987147,
+                "f1-score": 0.3602015113350126,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8263103802672148,
+                "recall": 0.8844884488448845,
+                "f1-score": 0.8544102019128587,
+                "support": 909.0
+              },
+              "accuracy": 0.7352941176470589,
+              "macro avg": {
+                "precision": 0.6647668820580491,
+                "recall": 0.6651729186583927,
+                "f1-score": 0.6640448830092293,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7383072672575368,
+                "recall": 0.7352941176470589,
+                "f1-score": 0.7356914836557922,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                678,
+                175,
+                59
+              ],
+              [
+                136,
+                143,
+                110
+              ],
+              [
+                18,
+                87,
+                804
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 175,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "arnold 's jump from little screen to big will leave frowns on more than a few faces .",
+                  "the low-budget full frontal was one of the year 's murkiest , intentionally obscure and self-indulgent pictures , and solaris is its big-budget brother ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 136,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "sometimes , fond memories should stay in the past : a lesson this film teaches all too well .",
+                  "this is really just another genre picture ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 110,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 87,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at .",
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 59,
+                "examples": [
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "as are its star , its attitude and its obliviousness ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 18,
+                "examples": [
+                  "much monkeyfun for all .",
+                  "as lo-fi as the special effects are , the folks who cobbled nemesis together indulge the force of humanity over hardware in a way that george lucas has long forgotten .",
+                  "rain is a small treasure , enveloping the viewer in a literal and spiritual torpor that is anything but cathartic ."
+                ]
+              }
+            ]
+          },
+          "three_class_aggregated_from_five_class_probabilities": {
+            "accuracy": 0.7407239819004525,
+            "macro_f1": 0.6814962504141783,
+            "weighted_f1": 0.7460918671722288,
+            "classification_report": {
+              "negative": {
+                "precision": 0.8333333333333334,
+                "recall": 0.7346491228070176,
+                "f1-score": 0.7808857808857809,
+                "support": 912.0
+              },
+              "neutral": {
+                "precision": 0.3760869565217391,
+                "recall": 0.44473007712082263,
+                "f1-score": 0.4075382803297998,
+                "support": 389.0
+              },
+              "positive": {
+                "precision": 0.8393234672304439,
+                "recall": 0.8734873487348734,
+                "f1-score": 0.8560646900269542,
+                "support": 909.0
+              },
+              "accuracy": 0.7407239819004525,
+              "macro avg": {
+                "precision": 0.6829145856951722,
+                "recall": 0.684288849554238,
+                "f1-score": 0.6814962504141783,
+                "support": 2210.0
+              },
+              "weighted avg": {
+                "precision": 0.7553135103164842,
+                "recall": 0.7407239819004525,
+                "f1-score": 0.7460918671722288,
+                "support": 2210.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                670,
+                190,
+                52
+              ],
+              [
+                116,
+                173,
+                100
+              ],
+              [
+                18,
+                97,
+                794
+              ]
+            ],
+            "error_categories": [
+              {
+                "true_class": "negative",
+                "predicted_class": "neutral",
+                "count": 190,
+                "examples": [
+                  "arnold 's jump from little screen to big will leave frowns on more than a few faces .",
+                  "those who managed to avoid the deconstructionist theorizing of french philosopher jacques derrida in college can now take an 85-minute brush-up course with the documentary derrida .",
+                  "but what saves lives on the freeway does not necessarily make for persuasive viewing ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "negative",
+                "count": 116,
+                "examples": [
+                  "` how many more voyages can this limping but dearly-loved franchise survive ? '",
+                  "a reasonably efficient mechanism , but it offers few surprises and finds its stars slumming in territory they should have avoided .",
+                  "this is really just another genre picture ."
+                ]
+              },
+              {
+                "true_class": "neutral",
+                "predicted_class": "positive",
+                "count": 100,
+                "examples": [
+                  "so relentlessly wholesome it made me want to swipe something .",
+                  "william shatner , as a pompous professor , is the sole bright spot ...",
+                  "it ultimately stands forth as an important chronicle of the abuses of one of latin america 's most oppressive regimes ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "neutral",
+                "count": 97,
+                "examples": [
+                  "jason x has cheesy effects and a hoary plot , but its macabre , self-deprecating sense of humor makes up for a lot .",
+                  "the movie is well shot and very tragic , and one to ponder after the credits roll .",
+                  "a sensual performance from abbass buoys the flimsy story , but her inner journey is largely unexplored and we 're left wondering about this exotic-looking woman whose emotional depths are only hinted at ."
+                ]
+              },
+              {
+                "true_class": "negative",
+                "predicted_class": "positive",
+                "count": 52,
+                "examples": [
+                  "acting , particularly by tambor , almost makes `` never again '' worthwhile , but -lrb- writer\\/director -rrb- schaeffer should follow his titular advice",
+                  "oft-described as the antidote to american pie-type sex comedies , it actually has a bundle in common with them , as the film diffuses every opportunity for a breakthrough",
+                  "a well acted and well intentioned snoozer ."
+                ]
+              },
+              {
+                "true_class": "positive",
+                "predicted_class": "negative",
+                "count": 18,
+                "examples": [
+                  "a cockamamie tone poem pitched precipitously between swoony lyricism and violent catastrophe ... the most aggressively nerve-wracking and screamingly neurotic romantic comedy in cinema history .",
+                  "much monkeyfun for all .",
+                  "sometimes , nothing satisfies like old-fashioned swashbuckling ."
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cross_seed_test_metrics": {
+      "five_class": {
+        "accuracy": {
+          "mean": 0.5302262443438914,
+          "std_sample": 0.007389571134564805,
+          "per_seed": {
+            "42": 0.5307692307692308,
+            "7": 0.5352941176470588,
+            "17": 0.5389140271493212,
+            "123": 0.5203619909502263,
+            "2024": 0.5257918552036199
+          }
+        },
+        "macro_f1": {
+          "mean": 0.5154322391805153,
+          "std_sample": 0.01386970468398453,
+          "per_seed": {
+            "42": 0.5160634850947139,
+            "7": 0.5171834080170321,
+            "17": 0.5300104758518907,
+            "123": 0.4926401536963302,
+            "2024": 0.5212636732426097
+          }
+        },
+        "weighted_f1": {
+          "mean": 0.5264508262120354,
+          "std_sample": 0.010235188879433038,
+          "per_seed": {
+            "42": 0.5270981740934141,
+            "7": 0.528335447096496,
+            "17": 0.5390977066460659,
+            "123": 0.5104970966737284,
+            "2024": 0.5272257065504723
+          }
+        }
+      },
+      "three_class_direct": {
+        "accuracy": {
+          "mean": 0.7365610859728507,
+          "std_sample": 0.006827932854276559,
+          "per_seed": {
+            "42": 0.7380090497737557,
+            "7": 0.7475113122171946,
+            "17": 0.7303167420814479,
+            "123": 0.7316742081447963,
+            "2024": 0.7352941176470589
+          }
+        },
+        "macro_f1": {
+          "mean": 0.6629447177976973,
+          "std_sample": 0.005044053700831669,
+          "per_seed": {
+            "42": 0.663891391314241,
+            "7": 0.6702590913607688,
+            "17": 0.659347427928143,
+            "123": 0.6571807953761039,
+            "2024": 0.6640448830092293
+          }
+        },
+        "weighted_f1": {
+          "mean": 0.733987808039575,
+          "std_sample": 0.0044431115253443796,
+          "per_seed": {
+            "42": 0.732403484426856,
+            "7": 0.7408537464677358,
+            "17": 0.7314986857394948,
+            "123": 0.7294916399079958,
+            "2024": 0.7356914836557922
+          }
+        }
+      },
+      "three_class_aggregated_from_five_class_probabilities": {
+        "accuracy": {
+          "mean": 0.7485067873303167,
+          "std_sample": 0.006378325226729813,
+          "per_seed": {
+            "42": 0.7493212669683258,
+            "7": 0.7583710407239819,
+            "17": 0.7470588235294118,
+            "123": 0.7470588235294118,
+            "2024": 0.7407239819004525
+          }
+        },
+        "macro_f1": {
+          "mean": 0.6635167930245041,
+          "std_sample": 0.015328186580580343,
+          "per_seed": {
+            "42": 0.6601869312819671,
+            "7": 0.6591357060917641,
+            "17": 0.6747157760962988,
+            "123": 0.6420493012383116,
+            "2024": 0.6814962504141783
+          }
+        },
+        "weighted_f1": {
+          "mean": 0.7397623791102792,
+          "std_sample": 0.007116683747188459,
+          "per_seed": {
+            "42": 0.738759907720028,
+            "7": 0.7406480410262095,
+            "17": 0.7450655076227363,
+            "123": 0.7282465720101934,
+            "2024": 0.7460918671722288
+          }
+        }
+      }
+    },
+    "four_new_pairs_wall_seconds": 776.774768000003,
+    "four_new_seed_ids": [
+      7,
+      17,
+      123,
+      2024
+    ],
+    "rq2_error_categories": {
+      "definition": {
+        "correct_fine_label": "predicted SST-5 label equals the true SST-5 label; shown separately from errors",
+        "neutral_related": "incorrect prediction where either true or predicted label is neutral",
+        "adjacent_same_polarity_strength_error": "incorrect adjacent intensity label within negative (0/1) or positive (3/4); neither label is neutral",
+        "polarity_reversal": "incorrect negative-to-positive or positive-to-negative prediction; neither label is neutral"
+      },
+      "per_seed": {
+        "42": {
+          "counts": {
+            "correct_fine_label": 1173,
+            "neutral_related": 467,
+            "adjacent_same_polarity_strength_error": 482,
+            "polarity_reversal": 88
+          },
+          "denominator": 2210,
+          "total_misclassified": 1037,
+          "proportions_of_test_predictions": {
+            "correct_fine_label": 0.5307692307692308,
+            "neutral_related": 0.21131221719457013,
+            "adjacent_same_polarity_strength_error": 0.21809954751131222,
+            "polarity_reversal": 0.039819004524886875
+          },
+          "error_proportions": {
+            "neutral_related": 0.4503375120540019,
+            "adjacent_same_polarity_strength_error": 0.4648023143683703,
+            "polarity_reversal": 0.08486017357762778
+          }
+        },
+        "7": {
+          "counts": {
+            "correct_fine_label": 1183,
+            "neutral_related": 438,
+            "adjacent_same_polarity_strength_error": 490,
+            "polarity_reversal": 99
+          },
+          "denominator": 2210,
+          "total_misclassified": 1027,
+          "proportions_of_test_predictions": {
+            "correct_fine_label": 0.5352941176470588,
+            "neutral_related": 0.19819004524886877,
+            "adjacent_same_polarity_strength_error": 0.22171945701357465,
+            "polarity_reversal": 0.04479638009049774
+          },
+          "error_proportions": {
+            "neutral_related": 0.42648490749756574,
+            "adjacent_same_polarity_strength_error": 0.4771178188899708,
+            "polarity_reversal": 0.09639727361246349
+          }
+        },
+        "17": {
+          "counts": {
+            "correct_fine_label": 1191,
+            "neutral_related": 494,
+            "adjacent_same_polarity_strength_error": 449,
+            "polarity_reversal": 76
+          },
+          "denominator": 2210,
+          "total_misclassified": 1019,
+          "proportions_of_test_predictions": {
+            "correct_fine_label": 0.5389140271493212,
+            "neutral_related": 0.2235294117647059,
+            "adjacent_same_polarity_strength_error": 0.20316742081447964,
+            "polarity_reversal": 0.034389140271493215
+          },
+          "error_proportions": {
+            "neutral_related": 0.4847890088321884,
+            "adjacent_same_polarity_strength_error": 0.44062806673209026,
+            "polarity_reversal": 0.0745829244357213
+          }
+        },
+        "123": {
+          "counts": {
+            "correct_fine_label": 1150,
+            "neutral_related": 475,
+            "adjacent_same_polarity_strength_error": 493,
+            "polarity_reversal": 92
+          },
+          "denominator": 2210,
+          "total_misclassified": 1060,
+          "proportions_of_test_predictions": {
+            "correct_fine_label": 0.5203619909502263,
+            "neutral_related": 0.2149321266968326,
+            "adjacent_same_polarity_strength_error": 0.2230769230769231,
+            "polarity_reversal": 0.0416289592760181
+          },
+          "error_proportions": {
+            "neutral_related": 0.4481132075471698,
+            "adjacent_same_polarity_strength_error": 0.4650943396226415,
+            "polarity_reversal": 0.08679245283018867
+          }
+        },
+        "2024": {
+          "counts": {
+            "correct_fine_label": 1162,
+            "neutral_related": 515,
+            "adjacent_same_polarity_strength_error": 466,
+            "polarity_reversal": 67
+          },
+          "denominator": 2210,
+          "total_misclassified": 1048,
+          "proportions_of_test_predictions": {
+            "correct_fine_label": 0.5257918552036199,
+            "neutral_related": 0.2330316742081448,
+            "adjacent_same_polarity_strength_error": 0.21085972850678733,
+            "polarity_reversal": 0.030316742081447964
+          },
+          "error_proportions": {
+            "neutral_related": 0.491412213740458,
+            "adjacent_same_polarity_strength_error": 0.4446564885496183,
+            "polarity_reversal": 0.06393129770992366
+          }
+        }
+      },
+      "pooled": {
+        "denominator_test_predictions": 11050,
+        "total_misclassified": 5191,
+        "counts": {
+          "correct_fine_label": 5859,
+          "neutral_related": 2389,
+          "adjacent_same_polarity_strength_error": 2380,
+          "polarity_reversal": 422
+        },
+        "error_category_counts_sum_to_misclassified": true,
+        "error_proportions": {
+          "neutral_related": 0.4602196108649586,
+          "adjacent_same_polarity_strength_error": 0.45848584087844346,
+          "polarity_reversal": 0.08129454825659796
+        },
+        "proportions_of_test_predictions": {
+          "correct_fine_label": 0.5302262443438914,
+          "neutral_related": 0.21619909502262444,
+          "adjacent_same_polarity_strength_error": 0.2153846153846154,
+          "polarity_reversal": 0.03819004524886878
+        },
+        "neutral_related_directions": {
+          "true_neutral_pred_non_neutral": 1296,
+          "true_non_neutral_pred_neutral": 1093
+        }
+      },
+      "across_seed_mean_and_sample_sd": {
+        "neutral_related": {
+          "mean_count_per_seed": 477.8,
+          "sample_sd_count": 28.960317677815624,
+          "mean_error_proportion": 0.4602273699342768,
+          "sample_sd_error_proportion": 0.02719781507351929
+        },
+        "adjacent_same_polarity_strength_error": {
+          "mean_count_per_seed": 476.0,
+          "sample_sd_count": 18.371173070873837,
+          "mean_error_proportion": 0.45845980563253824,
+          "sample_sd_error_proportion": 0.015336789036087777
+        },
+        "polarity_reversal": {
+          "mean_count_per_seed": 84.4,
+          "sample_sd_count": 12.817956155331473,
+          "mean_error_proportion": 0.08131282443318498,
+          "sample_sd_error_proportion": 0.012425373692281586
+        }
+      }
+    },
+    "teacher_feedback_examples": [
+      {
+        "seed": 42,
+        "error_type": "Adjacent strength: very negative -> negative",
+        "original_comment": "so what is the point ?",
+        "true_5_class_label": "very negative",
+        "predicted_5_class_label": "negative",
+        "probability_aggregated_3_class_prediction": "negative",
+        "direct_3_class_prediction": "neutral"
+      },
+      {
+        "seed": 42,
+        "error_type": "Adjacent strength: negative -> very negative",
+        "original_comment": "bears is bad .",
+        "true_5_class_label": "negative",
+        "predicted_5_class_label": "very negative",
+        "probability_aggregated_3_class_prediction": "negative",
+        "direct_3_class_prediction": "negative"
+      },
+      {
+        "seed": 42,
+        "error_type": "Neutral-related: true neutral -> predicted non-neutral",
+        "original_comment": "big deal !",
+        "true_5_class_label": "neutral",
+        "predicted_5_class_label": "negative",
+        "probability_aggregated_3_class_prediction": "negative",
+        "direct_3_class_prediction": "neutral"
+      },
+      {
+        "seed": 42,
+        "error_type": "Neutral-related: true non-neutral -> predicted neutral",
+        "original_comment": "no more .",
+        "true_5_class_label": "negative",
+        "predicted_5_class_label": "neutral",
+        "probability_aggregated_3_class_prediction": "neutral",
+        "direct_3_class_prediction": "negative"
+      },
+      {
+        "seed": 42,
+        "error_type": "Polarity reversal: negative -> positive",
+        "original_comment": "moot point .",
+        "true_5_class_label": "negative",
+        "predicted_5_class_label": "positive",
+        "probability_aggregated_3_class_prediction": "positive",
+        "direct_3_class_prediction": "neutral"
+      }
+    ],
+    "figure_files": {
+      "sst5_label_distribution": {
+        "description": "Grouped vertical bars show the five label counts on a common sample-count axis, with colors for train, validation, and test; the legend gives each split size.",
+        "png": "outputs\\sst5_main_experiment\\figures\\sst5_label_distribution.png",
+        "pdf": "outputs\\sst5_main_experiment\\figures\\sst5_label_distribution.pdf"
+      },
+      "five_seed_test_metrics": {
+        "description": "Upper panel: accuracy and F1 groups compare three predictions using five-seed mean bars and sample-SD error bars, starting at zero; five-class and three-class scores are not directly comparable. Lower panels separately show three-class MAE and five-class cost; the cost includes intensity penalties and is not directly comparable to MAE.",
+        "png": "outputs\\sst5_main_experiment\\figures\\five_seed_test_metrics.png",
+        "pdf": "outputs\\sst5_main_experiment\\figures\\five_seed_test_metrics.pdf"
+      },
+      "pooled_confusion_matrices": {
+        "description": "Matplotlib pooled row-normalized confusion matrices for five-class, direct three-class, and probability-aggregated three-class predictions; cells show counts and row shares.",
+        "png": "outputs\\sst5_main_experiment\\figures\\pooled_confusion_matrices.png",
+        "pdf": "outputs\\sst5_main_experiment\\figures\\pooled_confusion_matrices.pdf"
+      },
+      "rq2_error_categories": {
+        "description": "Matplotlib proposal-aligned neutral-related, adjacent same-polarity strength, and polarity-reversal error groups; bars show mean per-seed share of errors with sample SD and annotate pooled counts and all-prediction shares.",
+        "png": "outputs\\sst5_main_experiment\\figures\\rq2_error_categories.png",
+        "pdf": "outputs\\sst5_main_experiment\\figures\\rq2_error_categories.pdf"
+      }
+    }
+  }
+}
